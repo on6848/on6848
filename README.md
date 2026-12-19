@@ -1,6 +1,17 @@
-## Hi, I'm 仲谷茉桜（on6848）👋
+<p align="center"><img src="assets/header.svg" alt="仲谷茉桜 Mao Nakatani 電気通信大学大学院 藤田研究室 修士1年" width="100%"></p>
 
-可視化（Storyline・路線図風の図）とツールを作っています。
+### 自己紹介
+
+電気通信大学大学院 情報理工学研究科 情報・ネットワーク工学専攻（コンピュータサイエンスプログラム）の修士 1 年です。藤田研究室で Storyline 可視化を研究しています。
+
+- **学部の研究**：粒度を切り替えても線の配置を保つ Storyline 可視化
+- **大学院の研究**：人と AI のどちらにも読みやすい Storyline 可視化の設計原則
+
+### AI カンパニー
+
+AI のエージェントが社員として働く研究所を作っています。下の絵を押すと、3D の研究所が開きます。
+
+<a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
 
 ### 使う言語・道具
 
@@ -16,15 +27,6 @@
 ![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 ![Linux](https://img.shields.io/badge/WSL_/_Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-
-### AI カンパニー
-
-AI のエージェントたちが働く研究所を 3D で見せる作品です。
-
-[![AI カンパニー](https://img.shields.io/badge/AI_%E3%82%AB%E3%83%B3%E3%83%91%E3%83%8B%E3%83%BC-%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E9%96%8B%E3%81%8F-1F4E79?style=for-the-badge&logo=githubpages&logoColor=white)](https://on6848.github.io/ai-lab-portfolio/)
-[![repo](https://img.shields.io/github/last-commit/on6848/ai-lab-portfolio?style=for-the-badge&logo=github&label=%E6%9C%80%E7%B5%82%E6%9B%B4%E6%96%B0)](https://github.com/on6848/ai-lab-portfolio)
-
-[![AI カンパニーの画面](https://raw.githubusercontent.com/on6848/ai-lab-portfolio/HEAD/assets/lab-view.webp)](https://on6848.github.io/ai-lab-portfolio/)
 
 ### 作ったもの
 
