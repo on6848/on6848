@@ -16,3 +16,21 @@
 ![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 ![Linux](https://img.shields.io/badge/WSL_/_Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
+### 作ったもの
+
+[![viz_study](https://img.shields.io/badge/viz__study-GitHub_Pages-222?style=flat-square&logo=githubpages)](https://on6848.github.io/viz_study/)
+[![kirei](https://img.shields.io/github/stars/on6848/kirei?style=flat-square&label=kirei&logo=github)](https://github.com/on6848/kirei)
+[![thesis-plan-kit](https://img.shields.io/github/stars/on6848/thesis-plan-kit?style=flat-square&label=thesis-plan-kit&logo=github)](https://github.com/on6848/thesis-plan-kit)
+[![railway-storyline](https://img.shields.io/github/stars/on6848/railway-storyline?style=flat-square&label=railway-storyline&logo=github)](https://github.com/on6848/railway-storyline)
+[![paper_trail](https://img.shields.io/github/stars/on6848/paper_trail?style=flat-square&label=paper_trail&logo=github)](https://github.com/on6848/paper_trail)
+
+### 統計
+
+![Profile views](https://komarev.com/ghpvc/?username=on6848&style=flat-square&color=1F4E79)
+![Followers](https://img.shields.io/github/followers/on6848?style=flat-square&logo=github)
+![Stars](https://img.shields.io/github/stars/on6848?affiliations=OWNER&style=flat-square&logo=github)
+
+![Stats](https://github-readme-stats.vercel.app/api?username=on6848&show_icons=true&count_private=true)
+![Top langs](https://github-readme-stats.vercel.app/api/top-langs/?username=on6848&layout=compact)
+![Streak](https://streak-stats.demolab.com?user=on6848)
