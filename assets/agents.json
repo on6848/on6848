@@ -1,0 +1,52 @@
+[
+ {
+  "id": "claude",
+  "name": "所長",
+  "color": "#d97757"
+ },
+ {
+  "id": "sonnet",
+  "name": "実装",
+  "color": "#d97757"
+ },
+ {
+  "id": "haiku",
+  "name": "集計",
+  "color": "#e39b7d"
+ },
+ {
+  "id": "codex",
+  "name": "学術審査",
+  "color": "#5a7ff0"
+ },
+ {
+  "id": "antigravity",
+  "name": "文献調査",
+  "color": "#4285f4"
+ },
+ {
+  "id": "copilot",
+  "name": "品質保証",
+  "color": "#8957e5"
+ },
+ {
+  "id": "grok",
+  "name": "広報",
+  "color": "#1a1a1a"
+ },
+ {
+  "id": "cleaner",
+  "name": "清掃",
+  "color": "#77a9a1"
+ },
+ {
+  "id": "guard",
+  "name": "警備",
+  "color": "#5d7da8"
+ },
+ {
+  "id": "hr",
+  "name": "人事",
+  "color": "#aa83b5"
+ }
+]
