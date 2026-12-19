@@ -97,7 +97,7 @@ def header():
     body, kfs = [], []
     name, xe = typed("仲谷茉桜", 36, 20, 6, NAVY, 0.3, 0.35)
     body += [name, f'<rect class="bl" x="{xe+8}" y="26" width="18" height="96" fill="{PINK}"/>']
-    body.append(typed("Mao Nakatani", xe + 44, 90, 2, GRAY, 1.8, 0.05)[0])
+    body.append(typed("Mao Nakaya", xe + 44, 90, 2, GRAY, 1.8, 0.05)[0])
     body.append(typed("電気通信大学大学院 情報・ネットワーク工学専攻", 40, 134, 2, INK, 2.4, 0.04)[0])
     body.append(typed("藤田研究室 修士1年", 40, 170, 2, INK, 3.4, 0.05)[0])
     # 路線図：黒い線に駅を 4 つ。電車が駅ごとに止まりながら走る
@@ -121,7 +121,7 @@ def header():
     train = sprite(TRAIN, 0, 0, s, YEL) + sprite(["".join("#" if c == "#" and r in (1, 2) else "." for c in row)
                                                    for r, row in enumerate(TRAIN)], 0, 0, s, INK)
     body.append(f'<g style="animation:tr {total}s steps(40) infinite"><g transform="translate(0 {ly-20})">{train}</g></g>')
-    return svg(276, "".join(body), "".join(kfs), "仲谷茉桜 Mao Nakatani 電気通信大学大学院 藤田研究室 修士1年")
+    return svg(276, "".join(body), "".join(kfs), "仲谷茉桜 Mao Nakaya 電気通信大学大学院 藤田研究室 修士1年")
 
 
 def company():

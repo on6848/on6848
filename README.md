@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/header.svg" alt="仲谷茉桜 Mao Nakatani 電気通信大学大学院 藤田研究室 修士1年" width="100%"></p>
+<p align="center"><img src="assets/header.svg" alt="仲谷茉桜 Mao Nakaya 電気通信大学大学院 藤田研究室 修士1年" width="100%"></p>
 
 ### 自己紹介
 
