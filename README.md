@@ -11,6 +11,12 @@
 
 AI のエージェントが社員として働く研究所を作っています。下の絵は 1 時間ごとに描き直され、調布の天気・時刻・社員の実際の状態（作業中の社員だけが歩く）が反映されます。押すと 3D の研究所が開きます。
 
+**いまの研究所（中継）**：この PC で動いている研究所を 15 分ごとに撮った映像です。上の数字は、作業中・待機中の AI の数です。
+
+<a href="https://ai-lab.tail4c9dd2.ts.net/lab/"><img src="https://ai-lab.tail4c9dd2.ts.net/live.gif" alt="AI カンパニーの研究所の中継" width="100%"></a>
+
+**ドット絵版**：
+
 <a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
 
 ### 使う言語・道具
