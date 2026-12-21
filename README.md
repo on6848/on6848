@@ -1,5 +1,31 @@
 <p align="center"><img src="assets/header.svg" alt="仲谷茉桜 Mao Nakaya 電気通信大学大学院 藤田研究室 修士1年" width="100%"></p>
 
+<p align="center"><sub>ようこそ。AI のエージェントが社員として働く「AI カンパニー」の今の様子です。1 時間ごとに、調布の天気・時刻と社員の実際の状態から描き直されます。押すと 3D の研究所が開きます。</sub></p>
+
+<a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
+
+<details>
+<summary>このプロフィールが自動で変わるしくみ</summary>
+
+```mermaid
+flowchart LR
+  T[時刻] --> G
+  W[調布の天気<br>Open-Meteo] --> G
+  A[AI カンパニーの<br>社員の状態] --> G
+  C[今日の予定の件数<br>PC が朝と昼に書く] --> G
+  R[全リポジトリの<br>コードと README] --> M[make_portfolio.py<br>PC が毎日]
+  M --> S[使う言語・道具<br>作ったもの]
+  CC[コントリビューション] --> GR[push_grass.py<br>PC が毎時] --> GS[草の画像]
+  P[PC のタイマー<br>毎時] -->|実行を頼む| GA[GitHub Actions]
+  GA --> G[tools/make_header.py]
+  G --> H[見出しの路線図<br>電車の種別]
+  G --> K[AI カンパニーの<br>ドット絵]
+```
+
+予定は件数だけを読み、名前や中身は扱いません。
+
+</details>
+
 ### 自己紹介
 
 電気通信大学大学院 情報理工学研究科 情報・ネットワーク工学専攻（コンピュータサイエンスプログラム）の修士 1 年です。藤田研究室で Storyline 可視化を研究しています。
@@ -81,34 +107,6 @@
 
 <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-4%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"> <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-3%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-D97757?style=for-the-badge&logo=claude&logoColor=white"> <img alt="Node.js" src="https://img.shields.io/badge/Node.js-3%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white"> <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare%20Workers-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white"> <img alt="D3.js" src="https://img.shields.io/badge/D3.js-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F9A03C?style=for-the-badge&logo=d3dotjs&logoColor=white"> <img alt="Docker" src="https://img.shields.io/badge/Docker-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-2496ED?style=for-the-badge&logo=docker&logoColor=white"> <img alt="Express" src="https://img.shields.io/badge/Express-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-000000?style=for-the-badge&logo=express&logoColor=white"> <img alt="KaTeX" src="https://img.shields.io/badge/KaTeX-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-329894?style=for-the-badge&logo=katex&logoColor=white"> <img alt="LaTeX" src="https://img.shields.io/badge/LaTeX-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-008080?style=for-the-badge&logo=latex&logoColor=white"> <img alt="MCP" src="https://img.shields.io/badge/MCP-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-111111?style=for-the-badge&logo=modelcontextprotocol&logoColor=white"> <img alt="OSQP" src="https://img.shields.io/badge/OSQP-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="Playwright" src="https://img.shields.io/badge/Playwright-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-2EAD33?style=for-the-badge&logo=playwright&logoColor=white"> <img alt="Render" src="https://img.shields.io/badge/Render-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-000000?style=for-the-badge&logo=render&logoColor=white"> <img alt="Three.js" src="https://img.shields.io/badge/Three.js-1%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-000000?style=for-the-badge&logo=threedotjs&logoColor=white">
 <!-- auto:skills:end -->
-
-### AI カンパニー
-
-AI のエージェントが社員として働く研究所を作っています。下の絵は研究所の実際の間取りで、社員は自分の持ち場にいます。1 時間ごとに描き直され、調布の天気・時刻と社員の実際の状態（作業中の社員だけが歩き、右の一覧に状態が出る）が反映されます。押すと 3D の研究所が開きます。
-
-<a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
-
-<details>
-<summary>このプロフィールが自動で変わるしくみ</summary>
-
-```mermaid
-flowchart LR
-  T[時刻] --> G
-  W[調布の天気<br>Open-Meteo] --> G
-  A[AI カンパニーの<br>社員の状態] --> G
-  C[今日の予定の件数<br>PC が朝と昼に書く] --> G
-  R[全リポジトリの<br>コードと README] --> M[make_portfolio.py<br>PC が毎日]
-  M --> S[使う言語・道具<br>作ったもの]
-  CC[コントリビューション] --> GR[push_grass.py<br>PC が毎時] --> GS[草の画像]
-  P[PC のタイマー<br>毎時] -->|実行を頼む| GA[GitHub Actions]
-  GA --> G[tools/make_header.py]
-  G --> H[見出しの路線図<br>電車の種別]
-  G --> K[AI カンパニーの<br>ドット絵]
-```
-
-予定は件数だけを読み、名前や中身は扱いません。
-
-</details>
 
 ### 活動の記録
 
