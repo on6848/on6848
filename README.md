@@ -97,11 +97,11 @@ flowchart LR
 ### 使う言語・道具
 
 <!-- auto:skills:start -->
-自分のリポジトリ 21 件のコードから毎日集計している（数は、その言語・道具を使っているリポジトリの数）。
+自分のリポジトリ 22 件のコードから毎日集計している（数は、その言語・道具を使っているリポジトリの数）。
 
 **言語**
 
-<img alt="HTML" src="https://img.shields.io/badge/HTML-16%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-13%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> <img alt="Python" src="https://img.shields.io/badge/Python-9%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-5%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-1572B6?style=for-the-badge&logo=css3&logoColor=white">
+<img alt="HTML" src="https://img.shields.io/badge/HTML-17%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-12%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> <img alt="Python" src="https://img.shields.io/badge/Python-10%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-5%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-1572B6?style=for-the-badge&logo=css3&logoColor=white">
 
 **道具**
 
