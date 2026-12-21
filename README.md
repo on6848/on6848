@@ -59,6 +59,8 @@ flowchart LR
 
 ### 統計
 
+![過去 1 年のコントリビューション](assets/grass.svg)
+
 ![Profile views](https://komarev.com/ghpvc/?username=on6848&style=flat-square&color=1F4E79)
 ![Followers](https://img.shields.io/github/followers/on6848?style=flat-square&logo=github)
 ![Stars](https://img.shields.io/github/stars/on6848?affiliations=OWNER&style=flat-square&logo=github)
