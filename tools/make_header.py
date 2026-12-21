@@ -1,10 +1,11 @@
 """プロフィール README のドット絵の SVG（動く）を作る。GitHub Actions が 1 時間ごとに実行する。
 使い方：python3 tools/make_header.py           → assets/header.svg（名前と路線図）、assets/company.svg（AI カンパニー）
         python3 tools/make_header.py --check   → 時間帯・天気・状態の組み合わせで作れるかを確かめる（書き出さない）
+        python3 tools/make_header.py --sync    → 旧カンパニーの間取り・持ち場・社員の色を写す（PC で実行）
 連動するもの：
   時刻（日本時間）      … 空の色、太陽と月、夜は作業中でない社員が帰る
   天気（調布、Open-Meteo）… 雨・雪・雲、気温
-  社員の状態（公開中の研究所の API）… 作業中の社員だけが歩き、画面が光る。エラーは赤い「!」
+  社員の状態（公開中の研究所の API）… 旧カンパニーの間取りの持ち場で、作業中の社員だけが歩く。エラーは赤い「!」
   予定の忙しさ（assets/status.json、PC が書く）… 電車の種別（各停・快速・急行）と速さ
 """
 import json, os, sys, urllib.request
@@ -187,13 +188,39 @@ def header(ctx):
     return svg(276, "".join(body), "".join(kfs), f"仲谷茉桜 Mao Nakaya 電気通信大学大学院 藤田研究室 修士1年 今日のダイヤ {kind}")
 
 
-# ---------- AI カンパニー ----------
-FLOORS = [  # 部屋の名前と、そこにいる社員（id）
-    [("研究統括室", ["claude"]), ("学術審査室", ["codex"]), ("文献資料室", ["antigravity"])],
-    [("研究開発室", ["sonnet", "haiku"]), ("品質保証室", ["copilot"]), ("計算機室", [])],
-    [("受付・ロビー", ["grok", "guard"]), ("人事室", ["hr"]), ("廊下", ["cleaner"])],
-]
-STAFF = {"guard", "cleaner"}  # 夜も残る
+# ---------- AI カンパニー（旧カンパニーの間取り） ----------
+# 間取りと持ち場は ~/ai-company/lab/layout.json の写し（assets/layout.json）。--sync で取り直す。
+SHORT = {"データ分析・可視化室": "分析・可視化", "VLM 読み取り実験室": "VLM実験", "カフェテリア・購買": "カフェ",
+         "仮眠・充電室": "充電", "アクティブプレイルーム": "プレイ", "リラックスルーム": "休む",
+         "ボードゲームラウンジ": "ボドゲ", "ゲームラウンジ": "ゲーム", "福利厚生の廊下": "廊下", "食堂への通路": "通路",
+         "エントランスホール": "ホール", "前庭（正面の入口）": "前庭", "中央アトリウム": "アトリウム", "受付・ロビー": "受付"}
+STAFF = {"guard", "cleaner"}  # 夜も残り、常に巡回する
+PATROL = {"cleaner": [(1.2, 29.2), (14.8, 29.2)], "guard": [(5.0, 24.8), (5.0, 27.0)]}  # 巡回の 2 点 [x, z]（m）
+STATE_JA = {"working": ("作業中", "#2E8B57"), "running": ("作業中", "#2E8B57"), "idle": ("待機", GRAY),
+            "error": ("エラー", RED), "quota_wait": ("上限待ち", "#B8860B"), "manual_only": ("手動のみ", GRAY),
+            "not_configured": ("未接続", GRAY), "away": ("離席", GRAY), "break": ("休憩", GRAY)}
+
+
+def sync():
+    """旧カンパニーの間取り・持ち場と社員の色を、公開してよい項目だけ写す（PC で実行）。"""
+    lay = json.loads((Path.home() / "ai-company/lab/layout.json").read_text())
+    rooms = [{k: r.get(k) for k in ("id", "name", "x", "z", "w", "d", "accent", "outdoor")} |
+             {"doors": [{k: d[k] for k in ("side", "at", "w")} for d in r.get("doors", [])]} for r in lay["rooms"]]
+    st = {k: {"idle": v["idle"][:2], "st": [x["at"][:2] for x in v.get("st", [])]}
+          for k, v in lay["stations"].items() if k != "note"}
+    (ROOT / "assets/layout.json").write_text(json.dumps({"size": lay["size"], "rooms": rooms, "stations": st},
+                                                        ensure_ascii=False, indent=1))
+    ag = json.loads((Path.home() / "ai-company/agents.json").read_text())["agents"]
+    keep = [a for a in ag if a["id"] in st]
+    (ROOT / "assets/agents.json").write_text(json.dumps([{k: a[k] for k in ("id", "name", "color")} for a in keep],
+                                                        ensure_ascii=False, indent=1))
+    print("synced", len(rooms), "rooms", len(keep), "agents")
+
+
+def tint(hexc, t):
+    """色を白に t の割合で寄せる（床の色を淡くする）。"""
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02X%02X%02X" % tuple(round(c + (255 - c) * t) for c in (r, g, b))
 
 
 def weather_layer(kind, night, w, h):
@@ -220,81 +247,106 @@ def weather_layer(kind, night, w, h):
 
 
 def company(ctx):
+    lay = json.loads((ROOT / "assets/layout.json").read_text())
     ag = {a["id"]: a for a in json.loads((ROOT / "assets/agents.json").read_text())}
-    night = ctx["period"] == "夜"
-    states = ctx["states"]
-    fg = "#FFFFFF" if night else NAVY
-    bx, bw, fh, top = 40, 660, 92, 84
-    H = top + fh * 3 + 28
+    night, states = ctx["period"] == "夜", ctx["states"]
+    S, ox, oy, wall = 20, 24, 24, 4  # 1 m＝20 px。x を右、z（奥→手前）を下に描く
+    px = lambda v: round(v * S / 2) * 2   # 2 px の格子にそろえてドットらしくする
+    pw, ph = px(lay["size"]["w"]), px(lay["size"]["d"])
+    H = oy + ph + 24
     body, kfs = [], []
     wl, wk = weather_layer(ctx["weather"], night, W, H)
     body.append(wl); kfs.append(wk)
-    # 太陽・月と、日時・天気の表示
-    if ctx["weather"] == "晴れ":  # 太陽と月は晴れの時だけ
-        body.append(sprite(MOON, 776, 18, 5, "#F2E6A0") if night else sprite(SUN, 766, 14, 5, "#F2B630"))
-    title, tw = text("AIカンパニー", bx, 18, 2, fg)
-    body.append(title)
+    # 床
+    for r in lay["rooms"]:
+        x, y, w, h = ox + px(r["x"]), oy + px(r["z"]), px(r["w"]), px(r["d"])
+        fill = ("#4E6B4A" if night else "#CFE3B0") if r.get("outdoor") else tint(r["accent"] or "#EEEEEE", 0.62)
+        body.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>')
+    # 壁（扉の幅だけ開ける）
+    for r in lay["rooms"]:
+        if r.get("outdoor"):
+            continue
+        x0, z0, x1, z1 = r["x"], r["z"], r["x"] + r["w"], r["z"] + r["d"]
+        for side, (a0, a1, fixed, horiz) in {"n": (x0, x1, z0, True), "s": (x0, x1, z1, True),
+                                             "w": (z0, z1, x0, False), "e": (z0, z1, x1, False)}.items():
+            gaps = sorted((a0 + d["at"] - d["w"] / 2, a0 + d["at"] + d["w"] / 2) for d in r["doors"] if d["side"] == side)
+            cur = a0
+            for g0, g1 in gaps + [(a1, a1)]:
+                if g0 > cur:
+                    if horiz:
+                        body.append(f'<rect x="{ox+px(cur)}" y="{oy+px(fixed)-wall//2}" width="{px(g0)-px(cur)}" height="{wall}" fill="{INK}"/>')
+                    else:
+                        body.append(f'<rect x="{ox+px(fixed)-wall//2}" y="{oy+px(cur)}" width="{wall}" height="{px(g0)-px(cur)}" fill="{INK}"/>')
+                cur = max(cur, g1)
+    # 部屋の名前と設備
+    for r in lay["rooms"]:
+        x, y, w, h = ox + px(r["x"]), oy + px(r["z"]), px(r["w"]), px(r["d"])
+        name = SHORT.get(r["name"], r["name"])
+        t, tw = text(name, x + 6, y + 5, 1, "#FFFFFF" if night and r.get("outdoor") else GRAY)
+        if tw <= w - 10:
+            body.append(t)
+        if r["id"] == "srv":  # 計算機室のラックの表示灯が点滅する
+            for k in range(3):
+                rx = x + 14 + k * 40
+                body.append(f'<rect x="{rx}" y="{y+40}" width="24" height="{h-60}" fill="#55627A"/>')
+                for j in range(5):
+                    c = ["#33b8d6", "#86A88B", YEL][(j + k) % 3]
+                    body.append(f'<rect class="bl" x="{rx+5+(j%2)*8}" y="{y+48+j*14}" width="6" height="4" fill="{c}" '
+                                f'style="animation-delay:{(j+k)%5*0.2:.1f}s"/>')
+        if r["id"] == "atr":  # アトリウムの木
+            cx, cy = x + w // 2, y + h // 2
+            body.append(f'<rect x="{cx-18}" y="{cy-18}" width="36" height="36" fill="#86A88B"/>'
+                        f'<rect x="{cx-10}" y="{cy-26}" width="20" height="52" fill="#86A88B"/>'
+                        f'<rect x="{cx-26}" y="{cy-10}" width="52" height="20" fill="#86A88B"/>'
+                        f'<rect x="{cx-4}" y="{cy-4}" width="8" height="8" fill="#6B5B45"/>')
+    # 社員：持ち場に立つ。作業中は待機の位置と作業の位置を行き来する
+    bs = 3  # ロボット 1 ドット＝3 px（24×24 px）
+    for i, (aid, a) in enumerate(ag.items()):
+        st = lay["stations"].get(aid)
+        if not st:
+            continue
+        active = states.get(aid) in ACTIVE or aid in STAFF
+        if night and not active and states.get(aid) != "error":
+            continue  # 夜は作業中でない社員が帰る（エラーで止まった社員は残る）
+        pts = PATROL.get(aid) or [st["idle"]] + [p for p in st["st"] if p != st["idle"]]
+        xy = [(ox + px(p[0]) - 12, oy + px(p[1]) - 18) for p in pts]
+        legs = sprite(BOT + LEGS[0], 0, 0, bs, a["color"], "f1") + sprite(BOT + LEGS[1], 0, 0, bs, a["color"], "f2")
+        still = sprite(BOT + LEGS[0], 0, 0, bs, a["color"])
+        if active and len(xy) > 1:
+            name = f"m_{aid}"
+            n = len(xy)
+            frames = "".join(f"{round(100*k/n)}%,{round(100*k/n+100/n/2)}%{{transform:translate({x}px,{y}px)}}"
+                             for k, (x, y) in enumerate(xy))
+            kfs.append(f"@keyframes {name}{{{frames}100%{{transform:translate({xy[0][0]}px,{xy[0][1]}px)}}}}")
+            body.append(f'<g style="animation:{name} {6+n*2}s steps(16) {-i*1.7:.1f}s infinite">{legs}</g>')
+        else:
+            body.append(f'<g transform="translate({xy[0][0]} {xy[0][1]})">{still if not active else legs}</g>')
+        if states.get(aid) == "error":
+            x, y = xy[0]
+            body.append(f'<g class="bl"><rect x="{x+10}" y="{y-16}" width="4" height="10" fill="{RED}"/>'
+                        f'<rect x="{x+10}" y="{y-4}" width="4" height="4" fill="{RED}"/></g>')
+    # 右の欄：題名・日時と天気・社員の状態
+    fg = "#FFFFFF" if night else NAVY
+    sub = "#E2E6E8" if night else GRAY
+    rx = ox + pw + 28
+    body.append(text("AIカンパニー", rx, oy, 2, fg)[0])
     temp = f" {ctx['temp']:.0f}°C" if ctx["temp"] is not None else ""
     info = f"{ctx['now']:%m/%d %H:%M} 調布 {ctx['weather']}{temp}"
-    t, _ = text(info, bx + tw + 24, 34, 1, fg)
-    body.append(t)
-    # 地面と建物（室内は夜も明るい）
-    body.append(f'<rect x="0" y="{top+fh*3+4}" width="{W}" height="{H}" fill="#fff"/>'
-                f'<rect x="0" y="{top+fh*3+4}" width="{W}" height="4" fill="{INK}"/>')
-    rw = bw // 3
-    body.append(f'<rect x="{bx-4}" y="{top-4}" width="{bw+8}" height="{fh*3+8}" fill="{INK}"/>'
-                f'<rect x="{bx}" y="{top}" width="{bw}" height="{fh*3}" fill="#fff"/>')
-    n = 0
-    for fi, rooms in enumerate(FLOORS):
-        fy = top + fi * fh
-        if fi:
-            body.append(f'<rect x="{bx}" y="{fy-2}" width="{bw}" height="4" fill="{INK}"/>')
-        for ri, (label, ids) in enumerate(rooms):
-            rx = bx + ri * rw
-            floor_y = fy + fh - 2
-            if ri:
-                body.append(f'<rect x="{rx-2}" y="{fy}" width="4" height="{fh-34}" fill="{INK}"/>')  # 下はドア
-            body.append(text(label, rx + 8, fy + 6, 1, GRAY)[0])
-            if label == "計算機室":  # ラックの表示灯が点滅する
-                for k in range(3):
-                    x0 = rx + 36 + k * 44
-                    body.append(f'<rect x="{x0}" y="{fy+30}" width="28" height="{fh-34}" fill="{LIGHT}"/>')
-                    for j in range(4):
-                        c = ["#33b8d6", "#86A88B", YEL][(j + k) % 3]
-                        body.append(f'<rect class="bl" x="{x0+6+(j%2)*10}" y="{fy+38+j*10}" width="6" height="4" '
-                                    f'fill="{c}" style="animation-delay:{(j*k)%5*0.2:.1f}s"/>')
-                continue
-            busy_room = any(states.get(a) in ACTIVE for a in ids)
-            if label != "廊下":  # 机と画面。作業中の社員がいる部屋だけ画面が光る
-                body.append(f'<rect x="{rx+rw-92}" y="{floor_y-22}" width="64" height="6" fill="{LIGHT}"/>'
-                            f'<rect x="{rx+rw-80}" y="{floor_y-42}" width="28" height="18" fill="{NAVY}"/>')
-                if busy_room:
-                    body.append(f'<rect class="bl" x="{rx+rw-76}" y="{floor_y-38}" width="12" height="4" fill="{YEL}" '
-                                f'style="animation-delay:{n*0.3:.1f}s"/>')
-            for k, aid in enumerate(ids):
-                st = states.get(aid)
-                active = st in ACTIVE or aid in STAFF  # 清掃と警備は常に巡回する
-                if night and not active:
-                    continue  # 夜は作業中でない社員が帰る
-                x = rx + 16 + k * 44
-                walk = ((rw - 56 if label == "廊下" else rw - 150) - k * 44) if active else 0
-                svg_bot, kf = bot(x, floor_y - 32, ag[aid]["color"], walk=walk, dur=7 + n % 4, delay=-n * 1.3)
-                body.append(svg_bot); kfs.append(kf)
-                if st == "error":
-                    body.append(f'<g class="bl"><rect x="{x+14}" y="{floor_y-52}" width="4" height="10" fill="{RED}"/>'
-                                f'<rect x="{x+14}" y="{floor_y-40}" width="4" height="4" fill="{RED}"/></g>')
-                n += 1
-    # エレベーター：右の縦の通路を 1 ドットずつ上下する
-    ex = bx + bw + 12
-    body.append(f'<rect x="{ex}" y="{top-4}" width="56" height="{fh*3+8}" fill="{INK}"/>'
-                f'<rect x="{ex+4}" y="{top}" width="48" height="{fh*3}" fill="{LIGHT}"/>')
-    stops = [top + 4 + i * fh for i in range(3)]
-    kfs.append("@keyframes ev{0%,15%{transform:translateY(" + f"{stops[2]}px)}}" +
-               f"33%,48%{{transform:translateY({stops[1]}px)}}66%,81%{{transform:translateY({stops[0]}px)}}"
-               f"100%{{transform:translateY({stops[2]}px)}}}}")
-    body.append(f'<g style="animation:ev 12s steps(30) infinite"><rect x="{ex+8}" y="0" width="40" height="{fh-8}" '
-                f'fill="#fff" stroke="{INK}" stroke-width="4"/>{bot(ex + 12, fh - 44, ag["claude"]["color"])[0]}</g>')
-    return svg(H, "".join(body), "".join(kfs), f"AIカンパニーの社員が働く様子（{info}）", bg=SKY[ctx["period"]])
+    body.append(text(f"{ctx['now']:%m/%d %H:%M}", rx, oy + 44, 1, sub)[0])
+    body.append(text(f"調布 {ctx['weather']}{temp}", rx, oy + 64, 1, sub)[0])
+    if ctx["weather"] == "晴れ":  # 太陽と月は晴れの時だけ
+        body.append(sprite(MOON, W - 56, oy + 44, 4, "#F2E6A0") if night else sprite(SUN, W - 60, oy + 40, 4, "#F2B630"))
+    y = oy + 110
+    body.append(text("社員", rx, y, 1, fg)[0])
+    for aid, a in ag.items():
+        y += 30
+        body.append(sprite(BOT + LEGS[0], rx, y, 2, a["color"]))
+        body.append(text(a["name"], rx + 24, y, 1, fg)[0])
+        label, col = ("巡回中", "#2E8B57") if aid in STAFF else STATE_JA.get(states.get(aid), ("—", sub))
+        if night:  # 夜空の上でも読める明るさにする
+            col = {GRAY: sub, "#2E8B57": "#7FD19B", RED: "#FF8A8A"}.get(col, col)
+        body.append(text(label, rx + 120, y, 1, col)[0])
+    return svg(H, "".join(body), "".join(kfs), f"AIカンパニーの間取りと社員の様子（{info}）", bg=SKY[ctx["period"]])
 
 
 def check():
@@ -314,6 +366,8 @@ def check():
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check(); sys.exit()
+    if "--sync" in sys.argv:
+        sync(); sys.exit()
     ctx = context()
     for name, f in (("header.svg", header), ("company.svg", company)):
         (ROOT / "assets" / name).write_text(f(ctx))
