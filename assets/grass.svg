@@ -252,7 +252,7 @@
 <rect x="466" y="104" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-08-15：0 件</title></rect>
 <rect x="480" y="20" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-08-16：0 件</title></rect>
 <rect x="480" y="34" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-08-17：0 件</title></rect>
-<rect x="480" y="48" width="11" height="11" rx="2" fill="#40c463"><title>2026-08-18：15 件</title></rect>
+<rect x="480" y="48" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-08-18：15 件</title></rect>
 <rect x="480" y="62" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-08-19：0 件</title></rect>
 <rect x="480" y="76" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-08-20：2 件</title></rect>
 <rect x="480" y="90" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-08-21：2 件</title></rect>
@@ -359,7 +359,7 @@
 <rect x="690" y="34" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-11-30：0 件</title></rect>
 <rect x="690" y="48" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-01：0 件</title></rect>
 <rect x="690" y="62" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-12-02：10 件</title></rect>
-<rect x="690" y="76" width="11" height="11" rx="2" fill="#40c463"><title>2026-12-03：18 件</title></rect>
+<rect x="690" y="76" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-12-03：18 件</title></rect>
 <rect x="690" y="90" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-04：0 件</title></rect>
 <rect x="690" y="104" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-05：0 件</title></rect>
 <rect x="704" y="20" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-06：0 件</title></rect>
@@ -373,11 +373,11 @@
 <rect x="718" y="34" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-14：0 件</title></rect>
 <rect x="718" y="48" width="11" height="11" rx="2" fill="#ebedf0"><title>2026-12-15：0 件</title></rect>
 <rect x="718" y="62" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-12-16：3 件</title></rect>
-<rect x="718" y="76" width="11" height="11" rx="2" fill="#216e39"><title>2026-12-17：52 件</title></rect>
+<rect x="718" y="76" width="11" height="11" rx="2" fill="#30a14e"><title>2026-12-17：52 件</title></rect>
 <rect x="718" y="90" width="11" height="11" rx="2" fill="#9be9a8"><title>2026-12-18：12 件</title></rect>
 <rect x="718" y="104" width="11" height="11" rx="2" fill="#40c463"><title>2026-12-19：25 件</title></rect>
 <rect x="732" y="20" width="11" height="11" rx="2" fill="#216e39"><title>2026-12-20：107 件</title></rect>
-<rect x="732" y="34" width="11" height="11" rx="2" fill="#216e39"><title>2026-12-21：61 件</title></rect>
-<rect x="732" y="48" width="11" height="11" rx="2" fill="#216e39"><title>2026-12-22：50 件</title></rect>
-<text x="4" y="134">過去 1 年のコントリビューション 394 件（2026-12-22 まで）</text>
+<rect x="732" y="34" width="11" height="11" rx="2" fill="#30a14e"><title>2026-12-21：61 件</title></rect>
+<rect x="732" y="48" width="11" height="11" rx="2" fill="#216e39"><title>2026-12-22：89 件</title></rect>
+<text x="4" y="134">過去 1 年のコントリビューション 433 件（2026-12-22 まで）</text>
 </svg>
