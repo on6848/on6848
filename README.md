@@ -13,6 +13,25 @@ AI のエージェントが社員として働く研究所を作っています�
 
 <a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
 
+<details>
+<summary>このプロフィールが自動で変わるしくみ</summary>
+
+```mermaid
+flowchart LR
+  T[時刻] --> G
+  W[調布の天気<br>Open-Meteo] --> G
+  A[AI カンパニーの<br>社員の状態] --> G
+  C[今日の予定の件数<br>PC が朝と昼に書く] --> G
+  P[PC のタイマー<br>毎時] -->|実行を頼む| GA[GitHub Actions]
+  GA --> G[tools/make_header.py]
+  G --> H[見出しの路線図<br>電車の種別]
+  G --> K[AI カンパニーの<br>ドット絵]
+```
+
+予定は件数だけを読み、名前や中身は扱いません。
+
+</details>
+
 ### 使う言語・道具
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
