@@ -11,12 +11,6 @@
 
 AI のエージェントが社員として働く研究所を作っています。下の絵は 1 時間ごとに描き直され、調布の天気・時刻・社員の実際の状態（作業中の社員だけが歩く）が反映されます。押すと 3D の研究所が開きます。
 
-**いまの研究所（中継）**：この PC で動いている研究所を 15 分ごとに撮った映像です。上の数字は、作業中・待機中の AI の数です。
-
-<a href="https://ai-lab.tail4c9dd2.ts.net/lab/"><img src="https://ai-lab.tail4c9dd2.ts.net/live.gif" alt="AI カンパニーの研究所の中継" width="100%"></a>
-
-**ドット絵版**：
-
 <a href="https://on6848.github.io/ai-lab-portfolio/"><img src="assets/company.svg" alt="AI カンパニーの社員が働く様子" width="100%"></a>
 
 ### 使う言語・道具
@@ -36,11 +30,13 @@ AI のエージェントが社員として働く研究所を作っています�
 
 ### 作ったもの
 
-[![viz_study](https://img.shields.io/badge/viz__study-GitHub_Pages-222?style=flat-square&logo=githubpages)](https://on6848.github.io/viz_study/)
-[![kirei](https://img.shields.io/github/stars/on6848/kirei?style=flat-square&label=kirei&logo=github)](https://github.com/on6848/kirei)
-[![thesis-plan-kit](https://img.shields.io/github/stars/on6848/thesis-plan-kit?style=flat-square&label=thesis-plan-kit&logo=github)](https://github.com/on6848/thesis-plan-kit)
-[![railway-storyline](https://img.shields.io/github/stars/on6848/railway-storyline?style=flat-square&label=railway-storyline&logo=github)](https://github.com/on6848/railway-storyline)
-[![paper_trail](https://img.shields.io/github/stars/on6848/paper_trail?style=flat-square&label=paper_trail&logo=github)](https://github.com/on6848/paper_trail)
+| 作品 | 説明 |
+|---|---|
+| [![railway-storyline](https://img.shields.io/badge/railway--storyline-GitHub_Pages-111?style=flat-square&logo=githubpages)](https://on6848.github.io/railway-storyline/) | 日本の全鉄軌道事業者 216 社の合併・分割の歴史を、1 枚の Storyline 可視化で描いたサイト |
+| [![viz_study](https://img.shields.io/badge/viz__study-GitHub_Pages-111?style=flat-square&logo=githubpages)](https://on6848.github.io/viz_study/) | 毎日 1 本の可視化の論文を読んでまとめ、中核のアイデアを操作できるデモにした記録 |
+| [![paper_trail](https://img.shields.io/badge/paper__trail-GitHub_Pages-111?style=flat-square&logo=githubpages)](https://on6848.github.io/paper_trail/) | Claude との作業中に参照した論文を自動で集め、存在を確かめて一覧にするサイト |
+| [![kirei](https://img.shields.io/github/stars/on6848/kirei?style=flat-square&label=kirei&logo=github)](https://github.com/on6848/kirei) | AI に日本語の技術文書・研究資料を書かせるときの文章・図の規則集（Claude Code のスキルと MCP サーバー） |
+| [![thesis-plan-kit](https://img.shields.io/github/stars/on6848/thesis-plan-kit?style=flat-square&label=thesis-plan-kit&logo=github)](https://github.com/on6848/thesis-plan-kit) | 研究計画を見開きの本にまとめ、論文を原文と和訳で並べて読む Claude Code 用のひな形 |
 
 ### 統計
 
