@@ -13,6 +13,10 @@
 - **最適化による図の配置**：卒業研究で、線の並び順を整数計画、縦の位置を線形計画（OSQP）で決める配置手法を作りました。
 - **AI エージェントによる自動化**：Claude Code・MCP サーバー・GitHub Actions・systemd を組み合わせ、論文の収集、コードの点検、README とこのページの更新を自動で回しています。
 
+### 連絡先
+
+<a href="mailto:mdruec@gmail.com"><img alt="メール" src="https://img.shields.io/badge/mdruec@gmail.com-1F4E79?style=for-the-badge&logo=gmail&logoColor=white"></a>
+
 ### 作ったもの
 
 <!-- auto:works:start -->
