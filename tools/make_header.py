@@ -44,12 +44,16 @@ def weather_kind(code):
     return "晴れ"
 
 
+def period_of(h):
+    return "夜" if h < 5 or h >= 19 else "朝" if h < 10 else "昼" if h < 16 else "夕"
+
+
 def context():
     now = datetime.now(ZoneInfo("Asia/Tokyo"))
     if os.environ.get("PROFILE_NOW"):
         now = datetime.fromisoformat(os.environ["PROFILE_NOW"]).replace(tzinfo=ZoneInfo("Asia/Tokyo"))
     h = now.hour
-    period = "朝" if 5 <= h < 10 else "昼" if h < 16 else "夕" if h < 19 else "夜"
+    period = period_of(h)
     w = fetch(WEATHER_URL) or {}
     cur = w.get("current", {})
     st = (fetch(STATE_URL) or {}).get("permanent", {})
@@ -350,6 +354,7 @@ def company(ctx):
 
 
 def check():
+    assert [period_of(h) for h in range(24)] == ["夜"] * 5 + ["朝"] * 5 + ["昼"] * 6 + ["夕"] * 3 + ["夜"] * 5
     base = {"now": datetime(2026, 12, 20, 12, tzinfo=ZoneInfo("Asia/Tokyo")), "temp": 8.0, "events": None,
             "states": {"claude": "working", "codex": "error", "sonnet": "idle"}}
     for period in SKY:
