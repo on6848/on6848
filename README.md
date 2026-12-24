@@ -54,7 +54,7 @@ flowchart LR
 <td width="50%" valign="top"><a href="https://on6848.github.io/railway-storyline/"><img src="https://on6848.github.io/railway-storyline/og.png" alt="railway-storyline の画面" width="100%"></a><br><b><a href="https://on6848.github.io/railway-storyline/">railway-storyline</a></b> ・ <a href="https://github.com/on6848/railway-storyline">コード</a><br>日本の全鉄軌道事業者と前身の会社の合併・分割を、1枚の Storyline 可視化で描いたウェブページである。<br><sub>JavaScript ・ HTML ・ KaTeX ／ 最終更新 2026-12-21</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://on6848.github.io/metro-storyline/"><img src="https://on6848.github.io/metro-storyline/og.png" alt="metro-storyline の画面" width="100%"></a><br><b><a href="https://on6848.github.io/metro-storyline/">metro-storyline</a></b> ・ <a href="https://github.com/on6848/metro-storyline">コード</a><br>文豪の居住の移り変わりを、実在の地図と年表の両方で1枚に読める図にした試作である。<br><sub>HTML ／ 最終更新 2026-12-21</sub></td>
+<td width="50%" valign="top"><a href="https://on6848.github.io/metro-storyline/"><img src="https://on6848.github.io/metro-storyline/og.png" alt="metro-storyline の画面" width="100%"></a><br><b><a href="https://on6848.github.io/metro-storyline/">metro-storyline</a></b> ・ <a href="https://github.com/on6848/metro-storyline">コード</a><br>文豪の居住の移り変わりを、実在の地図と年表の両方で1枚に読める図にした試作である。<br><sub>HTML ／ 最終更新 2026-12-24</sub></td>
 </tr>
 </table>
 
@@ -72,11 +72,11 @@ flowchart LR
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://on6848.github.io/ai-lab-portfolio/"><img src="https://on6848.github.io/ai-lab-portfolio/og.png" alt="ai-lab-portfolio の画面" width="100%"></a><br><b><a href="https://on6848.github.io/ai-lab-portfolio/">ai-lab-portfolio</a></b> ・ <a href="https://github.com/on6848/ai-lab-portfolio">コード</a><br>AI のエージェントの稼働状況を、3D の研究所の中の研究員の動きで表示する公開サイトである。<br><sub>JavaScript ・ HTML ・ Three.js ・ GitHub Actions ／ 最終更新 2026-12-21</sub></td>
-<td width="50%" valign="top"><a href="https://github.com/on6848/kirei"><img src="https://raw.githubusercontent.com/on6848/kirei/main/docs/comparison.png" alt="kirei の画面" width="100%"></a><br><b><a href="https://github.com/on6848/kirei">kirei</a></b><br>AI エージェントに日本語の技術文書と図を一定の規則で作らせる、Claude Code のプラグインである。<br><sub>Python ・ HTML ・ CSS ・ Claude Code ・ MCP ／ 最終更新 2026-12-22</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/on6848/kirei"><img src="https://raw.githubusercontent.com/on6848/kirei/main/docs/comparison.png" alt="kirei の画面" width="100%"></a><br><b><a href="https://github.com/on6848/kirei">kirei</a></b><br>AI エージェントに日本語の技術文書と図を一定の規則で作らせる、Claude Code のプラグインである。<br><sub>Python ・ HTML ・ CSS ・ Claude Code ・ MCP ／ 最終更新 2026-12-24</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://github.com/on6848/thesis-plan-kit"><img src="https://raw.githubusercontent.com/on6848/thesis-plan-kit/main/docs/book-chapter.png" alt="thesis-plan-kit の画面" width="100%"></a><br><b><a href="https://github.com/on6848/thesis-plan-kit">thesis-plan-kit</a></b><br>研究計画を見開きの本に、引用論文を原文と和訳の対訳ノートにまとめる Claude Code 用のひな形である。<br><sub>HTML ・ Python ・ Claude Code ／ 最終更新 2026-12-21</sub></td>
-<td width="50%" valign="top"><a href="https://on6848.github.io/paper_trail/"><img src="https://on6848.github.io/paper_trail/og.png" alt="paper_trail の画面" width="100%"></a><br><b><a href="https://on6848.github.io/paper_trail/">paper_trail</a></b> ・ <a href="https://github.com/on6848/paper_trail">コード</a><br>Claude との作業中に参照した論文を自動で集め、論文データベースで実在を確かめて公開する一覧サイトである。<br><sub>Python ・ HTML ・ JavaScript ・ GitHub Actions ・ Cloudflare Workers ／ 最終更新 2026-12-23</sub></td>
+<td width="50%" valign="top"><a href="https://on6848.github.io/paper_trail/"><img src="https://on6848.github.io/paper_trail/og.png" alt="paper_trail の画面" width="100%"></a><br><b><a href="https://on6848.github.io/paper_trail/">paper_trail</a></b> ・ <a href="https://github.com/on6848/paper_trail">コード</a><br>Claude との作業中に参照した論文を自動で集め、論文データベースで実在を確かめて公開する一覧サイトである。<br><sub>Python ・ HTML ・ JavaScript ・ GitHub Actions ・ Cloudflare Workers ／ 最終更新 2026-12-24</sub></td>
 </tr>
 </table>
 
@@ -97,11 +97,11 @@ flowchart LR
 ### 使う言語・道具
 
 <!-- auto:skills:start -->
-自分のリポジトリ 25 件のコードから毎日集計している（数は、その言語・道具を使っているリポジトリの数）。
+自分のリポジトリ 26 件のコードから毎日集計している（数は、その言語・道具を使っているリポジトリの数）。
 
 **言語**
 
-<img alt="HTML" src="https://img.shields.io/badge/HTML-20%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-15%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> <img alt="Python" src="https://img.shields.io/badge/Python-12%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-7%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-1572B6?style=for-the-badge&logo=css3&logoColor=white">
+<img alt="HTML" src="https://img.shields.io/badge/HTML-21%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-15%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"> <img alt="Python" src="https://img.shields.io/badge/Python-13%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-7%20%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-1572B6?style=for-the-badge&logo=css3&logoColor=white">
 
 **道具**
 
